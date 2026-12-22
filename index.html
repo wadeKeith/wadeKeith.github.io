@@ -3,479 +3,326 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Cheng Yin's personal homepage: embodied AI, Vision-Language-Action models, robot learning, reinforcement learning, open-source systems, and life beyond research."
-    />
-    <meta name="theme-color" content="#fbfbfd" />
-    <meta property="og:title" content="Cheng Yin - Embodied AI & VLA" />
-    <meta
-      property="og:description"
-      content="Ph.D. researcher across HUST, Tsinghua THUNLP, and Beijing Zhongguancun Academy. Researching embodied AI, VLA, robot learning and RL."
-    />
+    <meta name="description" content="Cheng Yin studies visual memory and reasoning for robot learning. Explore SimpleMemVLA (ICLR 2027), DeepThinkVLA (COLM 2026), JustRUA and real-robot demos." />
+    <meta name="theme-color" content="#101925" />
+    <meta property="og:title" content="Cheng Yin | Robot learning and embodied AI" />
+    <meta property="og:description" content="Visual memory and reasoning for robots. SimpleMemVLA at ICLR 2027, DeepThinkVLA at COLM 2026 and JustRUA, with real-robot demos, papers and code." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yincheng429.cn" />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/34277382?v=4" />
+    <meta property="og:url" content="http://yincheng429.cn/" />
+    <meta property="og:image" content="http://yincheng429.cn/assets/life/architecture-sky.jpg" />
+    <link rel="canonical" href="http://yincheng429.cn/" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>Cheng Yin</title>
+    <link rel="stylesheet" href="styles.css?v=20261223" />
+    <title>Cheng Yin | Robot learning and embodied AI</title>
   </head>
   <body>
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Cheng Yin home">
-        <strong>Cheng Yin</strong>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#research" data-en="Research" data-zh="研究">Research</a>
-        <a href="#work" data-en="Work" data-zh="项目">Work</a>
-        <a href="http://yincheng429.cn/LLM_Book/" data-en="LLM Book" data-zh="大模型书">LLM Book</a>
-        <a href="/reference-learning/" data-en="Learning" data-zh="学习站">Learning</a>
-        <a href="#opensource" data-en="Open Source" data-zh="开源">Open Source</a>
-        <a href="#papers" data-en="Papers" data-zh="论文">Papers</a>
-        <a href="#zhihu" data-en="Zhihu" data-zh="知乎">Zhihu</a>
-        <a href="#life" data-en="Life" data-zh="生活">Life</a>
+      <a class="brand" href="#top"><strong>Cheng Yin</strong></a>
+      <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav" data-zh="菜单">Menu</button>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation" data-label-zh="主导航">
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#papers" data-zh="论文">Publications</a>
+        <a href="#opensource" data-zh="开源">Open source</a>
+        <a href="#resources" data-zh="资源">Resources</a>
+        <a href="#zhihu" data-zh="随笔">Writing</a>
+        <a href="#life" data-zh="生活">Life</a>
+        <a href="#contact" data-zh="联系">Contact</a>
       </nav>
       <div class="header-actions">
-        <div class="language-switch" role="group" aria-label="Language switch">
-          <button class="is-active" type="button" data-lang-switch="en">EN</button>
-          <button type="button" data-lang-switch="zh" data-en="ZH" data-zh="中">ZH</button>
+        <div class="language-switch" role="group" aria-label="Language" data-label-zh="语言" hidden>
+          <button class="is-active" type="button" lang="en" data-lang-switch="en" aria-pressed="true">EN</button>
+          <button type="button" lang="zh-CN" data-lang-switch="zh" aria-pressed="false">中文</button>
         </div>
         <a class="header-link" href="https://github.com/wadeKeith" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-label="Introduction">
-        <img class="hero-photo" src="assets/life/architecture-sky.jpg" alt="Cheng Yin traveling under a blue sky" />
+      <section class="hero" aria-labelledby="name">
+        <img class="hero-photo" src="assets/life/architecture-sky.jpg" width="1620" height="1080" fetchpriority="high" alt="Cheng Yin" data-alt-zh="尹诚" />
         <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="hero-manifest" aria-hidden="true">
-          <span data-en="SEE" data-zh="看见">SEE</span>
-          <span data-en="REASON" data-zh="推理">REASON</span>
-          <span data-en="ACT" data-zh="行动">ACT</span>
-        </div>
         <div class="hero-content">
-          <p class="eyebrow" data-en="HUST · THUNLP · Beijing Zhongguancun Academy" data-zh="华中科技大学 · 清华 THUNLP · 北京中关村学院">
-            HUST · THUNLP · Beijing Zhongguancun Academy
-          </p>
-          <h1>Cheng Yin</h1>
-          <p class="name-cn" data-en="Embodied AI / VLA / Robot Learning" data-zh="尹诚">Embodied AI / VLA / Robot Learning</p>
-          <p
-            class="hero-lede"
-            data-en="I work where reasoning systems meet physical action: VLA models, robot learning, and the research machinery that makes them improve."
-            data-zh="我工作在推理系统与物理行动交汇的地方：VLA 模型、机器人学习，以及让它们持续变强的研究系统。"
-          >
-            I work where reasoning systems meet physical action: VLA models, robot learning, and the research machinery that makes them improve.
-          </p>
-          <div class="hero-actions" aria-label="Profile links">
-            <a class="button primary" href="#work" data-en="Explore work" data-zh="查看项目">Explore work</a>
-            <a class="button" href="https://scholar.google.com/citations?user=Qc0js-IAAAAJ&hl=en" target="_blank" rel="noreferrer">
-              Google Scholar
-            </a>
-            <a class="button" href="http://yincheng429.cn/LLM_Book/" data-en="LLM Book" data-zh="大模型书">LLM Book</a>
-            <a class="button" href="/reference-learning/" data-en="LLM Learning Road" data-zh="大模型学习之路">LLM Learning Road</a>
-            <a class="button" href="https://huggingface.co/yinchenghust" target="_blank" rel="noreferrer">Hugging Face</a>
+          <p class="eyebrow" data-zh="具身智能与机器人学习">Embodied AI and robot learning</p>
+          <h1 id="name" data-zh="尹诚">Cheng Yin</h1>
+          <p class="hero-lede" data-zh="我研究机器人如何记住先前看到的场景，并通过推理决定下一步动作。">I study how robots use visual memory and reasoning to decide what to do next.</p>
+          <p class="affiliation" data-zh="我在华中科技大学攻读博士学位，参与清华大学 THUNLP 与北京中关村学院的联合培养。">I’m a Ph.D. student at Huazhong University of Science and Technology (HUST), with joint research training at Tsinghua THUNLP and Beijing Zhongguancun Academy.</p>
+          <div class="hero-actions">
+            <a href="https://scholar.google.com/citations?user=Qc0js-IAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href="https://huggingface.co/yinchenghust" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="mailto:yinchenghust@outlook.com" data-zh="电子邮件">Email</a>
           </div>
-          <a class="hero-callout" href="#contact" aria-label="Better Call Cheng Yin">
-            <span class="callout-kicker" data-en="Research hotline" data-zh="研究热线">Research hotline</span>
-            <strong data-en="Better Call Cheng Yin" data-zh="Better Call Cheng Yin">Better Call Cheng Yin</strong>
-            <span class="callout-alias" data-en="Cheng Goodman &amp; Associates" data-zh="Cheng Goodman &amp; Associates">Cheng Goodman &amp; Associates</span>
-            <span
-              class="callout-copy"
-              data-en="For robots stuck between seeing, reasoning, and acting."
-              data-zh="当机器人卡在看见、推理和行动之间。"
-            >
-              For robots stuck between seeing, reasoning, and acting.
-            </span>
-            <span
-              class="callout-meta"
-              data-en="Say My Name"
-              data-zh="Say My Name"
-            >
-              Say My Name
-            </span>
-          </a>
         </div>
       </section>
 
-      <section class="snapshot">
-        <div class="snapshot-inner">
-          <article>
-            <span data-en="Current role" data-zh="当前身份">Current role</span>
-            <strong data-en="Ph.D. training across HUST, Tsinghua THUNLP, and Beijing Zhongguancun Academy." data-zh="在华中科技大学、清华 THUNLP 和北京中关村学院共同完成博士培养。">
-              Ph.D. training across HUST, Tsinghua THUNLP, and Beijing Zhongguancun Academy.
-            </strong>
-          </article>
-          <article>
-            <span data-en="Research focus" data-zh="研究方向">Research focus</span>
-            <strong data-en="Embodied AI, VLA, robot learning, reinforcement learning." data-zh="具身智能、VLA、机器人学习、强化学习。">
-              Embodied AI, VLA, robot learning, reinforcement learning.
-            </strong>
-          </article>
-          <article>
-            <span data-en="Open-source footprint" data-zh="开源积累">Open-source footprint</span>
-            <strong data-en="50 personal repos, 900+ total GitHub stars including DeepThinkVLA, 29 HF models, 9 datasets." data-zh="50 个个人仓库，计入已转入 OpenBMB 的 DeepThinkVLA 后 GitHub 总 stars 900+，29 个 HF 模型、9 个数据集。">
-              50 personal repos, 900+ total GitHub stars including DeepThinkVLA, 29 HF models, 9 datasets.
-            </strong>
-          </article>
-        </div>
-      </section>
+      <nav class="paper-shortcuts" aria-label="Recent papers" data-label-zh="近期论文">
+        <a href="#simplememvla"><span>ICLR 2027</span><strong>SimpleMemVLA</strong></a>
+        <a href="#deepthinkvla"><span>COLM 2026</span><strong>DeepThinkVLA</strong></a>
+        <a href="#justrua"><span>arXiv 2026</span><strong>JustRUA</strong></a>
+      </nav>
 
-      <section class="section research-section" id="research">
-        <div class="section-heading centered">
-          <p class="eyebrow" data-en="Research" data-zh="研究">Research</p>
-          <h2
-            data-en="A practical route from visual understanding to real-world action."
-            data-zh="从视觉理解到真实行动的一条务实路径。"
-          >
-            A practical route from visual understanding to real-world action.
-          </h2>
-        </div>
-        <div class="research-grid">
-          <article>
-            <span>01</span>
-            <h3 data-en="Vision-Language-Action" data-zh="Vision-Language-Action">Vision-Language-Action</h3>
-            <p
-              data-en="Interfaces between multimodal backbones and action policies, including action heads, decoding strategies, and cross-embodiment evaluation."
-              data-zh="研究多模态 backbone 与动作策略之间的接口，包括动作头、解码策略与跨具身评测。"
-            >
-              Interfaces between multimodal backbones and action policies, including action heads, decoding strategies, and cross-embodiment evaluation.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3 data-en="Reasoning for Robots" data-zh="机器人推理">Reasoning for Robots</h3>
-            <p
-              data-en="Making chain-of-thought useful for action by aligning reasoning with success signals, not just generating explanations."
-              data-zh="把 Chain-of-Thought 与任务成功信号对齐，让推理真正影响机器人动作，而不只是生成解释。"
-            >
-              Making chain-of-thought useful for action by aligning reasoning with success signals, not just generating explanations.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3 data-en="Research Automation" data-zh="研究自动化">Research Automation</h3>
-            <p
-              data-en="Benchmark-driven tooling for faster training, evaluation, comparison, and reproducible iteration."
-              data-zh="围绕 benchmark 构建训练、评测、比较和可复现实验工具，让研究迭代更快。"
-            >
-              Benchmark-driven tooling for faster training, evaluation, comparison, and reproducible iteration.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="work-index" id="work">
-        <div class="work-index-heading">
-          <div>
-            <p class="eyebrow" data-en="Work Index" data-zh="工作索引">Work Index</p>
-            <h2 data-en="A growing archive of projects, papers, and tools." data-zh="持续增长的项目、论文与工具。">
-              A growing archive of projects, papers, and tools.
-            </h2>
-          </div>
-          <p
-            data-en="DeepThinkVLA is one visible node in a broader research line around embodied intelligence, robot reasoning, and automated research systems."
-            data-zh="DeepThinkVLA 是具身智能、机器人推理与自动化研究系统这条长期线索中的一个节点。"
-          >
-            DeepThinkVLA is one visible node in a broader research line around embodied intelligence, robot reasoning, and automated research systems.
-          </p>
-        </div>
-        <article class="featured-work-card">
-          <div class="featured-work-main">
-            <span data-en="Project · Paper" data-zh="项目 · 论文">Project · Paper</span>
-            <h3>DeepThinkVLA</h3>
-            <p
-              data-en="A Vision-Language-Action project studying when reasoning helps robot action. The repository belongs to Cheng Yin and was later transferred to OpenBMB for organization-level hosting."
-              data-zh="一个研究推理何时帮助机器人行动的 Vision-Language-Action 项目。仓库属于尹诚，后转入 OpenBMB 组织托管。"
-            >
-              A Vision-Language-Action project studying when reasoning helps robot action. The repository belongs to Cheng Yin and was later transferred to OpenBMB for organization-level hosting.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/OpenBMB/DeepThinkVLA" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="https://arxiv.org/abs/2511.15669" target="_blank" rel="noreferrer">arXiv</a>
-              <a href="https://huggingface.co/collections/yinchenghust/deepthinkvla-enhancing-reasoning-capability-of-vision-language-action-models-682138f03777b2962cb80ac1" target="_blank" rel="noreferrer">HF Collection</a>
+      <section class="work-index" id="research" aria-labelledby="work">
+        <h2 class="eyebrow" id="work" data-zh="近期研究">Recent research</h2>
+        <article id="simplememvla">
+          <div class="study">
+            <div class="study-copy">
+              <h3>SimpleMemVLA</h3>
+              <p class="venue"><span data-zh="ICLR 2027 已接收">Accepted at ICLR 2027</span> <span data-zh="第一作者">First author</span></p>
+              <p data-zh="机器人拿走积木后，四张空垫子看起来一模一样。它怎么知道该把积木放回哪里？我们把带时间戳的历史画面直接交给视觉语言模型，让它在做决定时回看过去，无需单独的记忆模块。">Once the robot picks up a block, all four empty mats look alike. How does it know where to put the block back? We give the vision-language model a sequence of timestamped frames. It can look back when it chooses an action, without a separate memory module.</p>
+              <div class="project-links">
+                <a href="https://openreview.net/forum?id=xGJ6uaLtDn" target="_blank" rel="noreferrer">OpenReview</a>
+                <a href="https://arxiv.org/abs/2609.05533" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://github.com/OpenBMB/SimpleMemVLA" target="_blank" rel="noreferrer" data-zh="代码">Code</a>
+                <a href="https://huggingface.co/collections/yinchenghust/simplememvla" target="_blank" rel="noreferrer" data-zh="模型与数据">Models &amp; data</a>
+              </div>
+            </div>
+            <div class="results">
+              <h4 data-zh="仿真记忆任务">Memory in simulation</h4>
+              <dl>
+                <div><dt>RMBench</dt><dd>94.0%</dd></div>
+                <div><dt>RoboMME</dt><dd>88.3%</dd></div>
+                <div><dt>MIKASA-Robo</dt><dd>74.0%</dd></div>
+                <div><dt>RoboMemArena <abbr title="Task success rate" lang="en">TSR</abbr></dt><dd>63.6%</dd></div>
+              </dl>
+              <p data-zh="每个基准各使用一个多任务模型。RMBench 统计了 9 个有可比基线的任务。">One multitask model per benchmark. RMBench covers nine tasks with comparable baselines.</p>
             </div>
           </div>
-          <dl class="compact-metrics" aria-label="DeepThinkVLA metrics">
-            <div><dt>LIBERO</dt><dd>97.0%</dd></div>
-            <div><dt>LIBERO-Plus</dt><dd>79.0%</dd></div>
-            <div><dt>RoboTwin 2.0</dt><dd>59.3%</dd></div>
-          </dl>
+          <div class="experiments">
+            <div class="experiment-heading">
+              <h4 data-zh="双臂机器人真机实验">On a real dual-arm robot</h4>
+              <a href="https://github.com/OpenBMB/SimpleMemVLA#-real-robot-deployment" target="_blank" rel="noreferrer" data-zh="查看每种布局的结果">Results by starting layout</a>
+            </div>
+            <p data-zh="我们用示范数据微调模型，并在两项记忆任务上测试。每段视频展示一次成功执行。下方的成功次数统计了全部自主试验，每种初始布局各测试 10 次。">We fine-tuned the policy on robot demonstrations. Each video shows a successful run. The results cover all autonomous trials, ten per starting layout.</p>
+            <div class="demo-pair">
+              <figure>
+                <video controls muted playsinline preload="metadata" width="1280" height="720" src="assets/research/put-back-block.mp4#t=0.1" aria-labelledby="put-back"></video>
+                <figcaption>
+                  <strong id="put-back" data-zh="放回积木">Put Back Block</strong>
+                  <span data-zh="28/40（70.0%）">28/40 (70.0%)</span>
+                  <p data-zh="机器人按下按钮后，把积木放回最初的垫子上。">After pressing the button, the robot returns the block to its original mat.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <video controls muted playsinline preload="metadata" width="408" height="720" src="assets/research/cover-blocks.mp4#t=0.1" aria-labelledby="cover-blocks"></video>
+                <figcaption>
+                  <strong id="cover-blocks" data-zh="依次揭盖">Cover Blocks</strong>
+                  <span data-zh="35/60（58.3%）">35/60 (58.3%)</span>
+                  <p data-zh="积木被相同的盖子遮住后，机器人按红、绿、蓝的顺序揭盖。">The robot lifts three identical lids to reveal red, green and blue blocks in that order.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="study" id="deepthinkvla">
+          <div class="study-copy">
+            <h3>DeepThinkVLA</h3>
+            <p class="venue"><span data-zh="COLM 2026 已接收">Accepted at COLM 2026</span> <span data-zh="第一作者">First author</span></p>
+            <p data-zh="机器人写出的推理真的会影响动作吗？DeepThinkVLA 先逐词生成推理，再并行预测一段动作。我们用任务成败作为强化学习奖励，并在改变机器人关节限位后，测试屏蔽推理对同一策略的影响。">Does a robot use the reasoning it generates? DeepThinkVLA reasons one token at a time, then predicts a sequence of actions in parallel. We train the policy with task rewards and test what happens when it loses access to its reasoning under altered joint limits.</p>
+            <div class="project-links">
+              <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/9154c470923943f6268a7a9f961f8d66-Abstract-Conference.html" target="_blank" rel="noreferrer" data-zh="会议论文">Proceedings</a>
+              <a href="https://arxiv.org/abs/2511.15669" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://github.com/OpenBMB/DeepThinkVLA" target="_blank" rel="noreferrer" data-zh="代码">Code</a>
+              <a href="https://huggingface.co/collections/yinchenghust/deepthinkvla" target="_blank" rel="noreferrer" data-zh="模型与数据">Models &amp; data</a>
+            </div>
+          </div>
+          <div class="results">
+            <h4 data-zh="仿真任务成功率">Success in simulation</h4>
+            <dl>
+              <div><dt>LIBERO</dt><dd>97.0%</dd></div>
+              <div><dt>LIBERO-Plus <small data-zh="仅监督微调">SFT only</small></dt><dd>79.0%</dd></div>
+              <div><dt>RoboTwin 2.0 <small data-zh="12 个任务">12 tasks</small></dt><dd>59.3%</dd></div>
+            </dl>
+            <p data-zh="在 LIBERO 关节限位实验中，同一强化学习策略保留推理时成功率为 72.6%，屏蔽推理后为 68.8%。">With altered joint limits in LIBERO, the same RL policy succeeded in 72.6% of trials with reasoning available and 68.8% with it masked.</p>
+            <a href="https://proceedings.colm.cc/paper_files/paper/2026/file/9154c470923943f6268a7a9f961f8d66-Paper-Conference.pdf#page=21" target="_blank" rel="noreferrer" data-zh="查看论文表 8">See Table 8</a>
+          </div>
+        </article>
+
+        <article class="study" id="justrua">
+          <div class="study-copy">
+            <h3>JustRUA</h3>
+            <p class="venue"><span data-zh="2026 年 11 月预印本">November 2026 preprint</span> <span data-zh="合作作者">Co-author</span></p>
+            <p data-zh="同一个模型控制机械臂时，哪些设计能帮助它抓准物体？我们固定 GPT-6 Astra，逐项比较历史观测、动作接口、经验复用与场景几何。即使只用彩色图像估计深度，机器人抓空的次数也会减少。">What helps a robot arm grasp the right object when the underlying model stays the same? With GPT-6 Astra, we compared observation history, action interfaces, experience reuse and scene geometry. Even depth estimated from RGB images helped the robot avoid empty grasps.</p>
+            <div class="project-links">
+              <a href="https://arxiv.org/abs/2611.16009" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://zefanw.github.io/JustRUA/" target="_blank" rel="noreferrer" data-zh="项目与回放">Project and replays</a>
+              <a href="https://github.com/ZefanW/JustRUA" target="_blank" rel="noreferrer" data-zh="代码">Code</a>
+            </div>
+          </div>
+          <div class="results">
+            <h4 data-zh="RoboDojo 仿真平均得分">RoboDojo simulation score</h4>
+            <dl>
+              <div><dt data-zh="官方 L3 基线">Official L3 baseline</dt><dd>29.7</dd></div>
+              <div><dt>JustRUA</dt><dd>50.3</dd></div>
+            </dl>
+            <p data-zh="两项得分均来自论文中覆盖 42 个任务的 111 次仿真试验。JustRUA 在这组试验中的任务成功率为 43.3%。">Both scores are averages over the study’s 111 episodes across 42 tasks. JustRUA’s task success rate on this set was 43.3%.</p>
+          </div>
         </article>
       </section>
 
-      <section class="section work-grid-section">
+      <section class="section papers-section" id="papers">
         <div class="section-heading">
-          <p class="eyebrow" data-en="Selected Work" data-zh="精选项目">Selected Work</p>
-          <h2 data-en="Research systems, resources, and agent tooling." data-zh="研究系统、资源图谱与 Agent 工具。">
-            Research systems, resources, and agent tooling.
-          </h2>
+          <h2 data-zh="代表论文">Selected publications</h2>
+          <a href="https://scholar.google.com/citations?user=Qc0js-IAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" data-zh="谷歌学术">Google Scholar</a>
         </div>
-        <div class="work-grid">
+        <div class="paper-list">
           <article>
-            <span>Large Model Course</span>
-            <h3>大模型学习之路</h3>
-            <p
-              data-en="A structured interactive course for LLMs, multimodal AI, agents, and embodied intelligence, with local evidence retrieval and an online tutor for difficult points."
-              data-zh="一套覆盖大模型、多模态、智能体与具身智能的交互课程，配套本地证据检索和在线导师答疑。"
-            >
-              A structured interactive course for LLMs, multimodal AI, agents, and embodied intelligence, with local evidence retrieval and an online tutor for difficult points.
-            </p>
-            <a href="/reference-learning/" data-en="Open learning site" data-zh="打开学习站">Open learning site</a>
-          </article>
-          <article>
-            <span>Book</span>
-            <h3>Large Language and Generative Foundation Models</h3>
-            <p
-              data-en="A bilingual book on large language models and generative foundation models, with English and Chinese PDFs, Zenodo DOI, GitHub release, and OSF mirror."
-              data-zh="一本关于大语言模型与生成式基础模型的中英文书籍，提供英文与中文 PDF、Zenodo DOI、GitHub Release 和 OSF 镜像。"
-            >
-              A bilingual book on large language models and generative foundation models, with English and Chinese PDFs, Zenodo DOI, GitHub release, and OSF mirror.
-            </p>
-            <div class="project-links">
-              <a href="http://yincheng429.cn/LLM_Book/" data-en="Book page" data-zh="书籍主页">Book page</a>
-              <a href="http://yincheng429.cn/LLM_Book/book/book.pdf" data-en="English PDF" data-zh="英文 PDF">English PDF</a>
-              <a href="http://yincheng429.cn/LLM_Book/book/book_zh.pdf" data-en="Chinese PDF" data-zh="中文 PDF">Chinese PDF</a>
-              <a href="https://doi.org/10.5281/zenodo.20691216" target="_blank" rel="noreferrer">DOI</a>
+            <div>
+              <h3>SimpleMemVLA: A Simple but Effective Native-Video Memory for Vision-Language-Action Models</h3>
+              <p><strong>Cheng Yin</strong>, Wang Xu, Junpeng Yang, Sikyuen Tam, Hanyu Liu, Yuan Yao, Xiangrui Zeng, Junbo Cui, Yequan Wang, Zhouping Yin, Yankai Lin</p>
             </div>
+            <a href="https://openreview.net/forum?id=xGJ6uaLtDn" target="_blank" rel="noreferrer">ICLR 2027</a>
           </article>
           <article>
-            <span>Open Source Map</span>
-            <h3>Awesome-Embodied-AI</h3>
-            <p
-              data-en="A maintained map of embodied AI resources: surveys, VLA models, datasets, simulators, humanoids, robot learning, and safety."
-              data-zh="持续维护的具身智能资源图谱，覆盖 survey、VLA、数据集、仿真器、人形机器人、机器人学习与安全。"
-            >
-              A maintained map of embodied AI resources: surveys, VLA models, datasets, simulators, humanoids, robot learning, and safety.
-            </p>
-            <a href="https://github.com/wadeKeith/Awesome-Embodied-AI" target="_blank" rel="noreferrer" data-en="Open project" data-zh="打开项目">Open project</a>
+            <div>
+              <h3>DeepThinkVLA: Enhancing Reasoning Capability of Vision-Language-Action Models</h3>
+              <p><strong>Cheng Yin</strong>, Yankai Lin, Wang Xu, Sikyuen Tam, Xiangrui Zeng, Zhiyuan Liu, Zhouping Yin</p>
+            </div>
+            <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/9154c470923943f6268a7a9f961f8d66-Abstract-Conference.html" target="_blank" rel="noreferrer">COLM 2026</a>
           </article>
           <article>
-            <span>AutoResearch</span>
-            <h3>autoresearch-qwen</h3>
-            <p
-              data-en="Autonomous Qwen3-VL training-code research on the official DocVQA benchmark, with NVIDIA multi-GPU and Apple Silicon paths."
-              data-zh="围绕官方 DocVQA benchmark 的 Qwen3-VL 自动研究训练代码，覆盖 NVIDIA 多卡与 Apple Silicon 路线。"
-            >
-              Autonomous Qwen3-VL training-code research on the official DocVQA benchmark, with NVIDIA multi-GPU and Apple Silicon paths.
-            </p>
-            <a href="https://github.com/wadeKeith/autoresearch-qwen" target="_blank" rel="noreferrer" data-en="Open project" data-zh="打开项目">Open project</a>
+            <div>
+              <h3>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</h3>
+              <p>Zefan Wang, Yufan Dang, Xuanwei Shi, Mingqi Gao, <strong>Cheng Yin</strong>, SikYuen Tam, Hanyu Liu, Yasheng Wang, Yaxi Lu, Songyang Zhang, Xin Cong, Yuan Yao</p>
+            </div>
+            <a href="https://arxiv.org/abs/2611.16009" target="_blank" rel="noreferrer">arXiv 2026</a>
           </article>
           <article>
-            <span>Vision Product</span>
-            <h3>Vision Intelligence</h3>
-            <p
-              data-en="A project site exploring visual perception, spatial understanding, framing decisions, and real-world device execution."
-              data-zh="围绕视觉感知、空间理解、取景决策与现实设备执行的项目站点。"
-            >
-              A project site exploring visual perception, spatial understanding, framing decisions, and real-world device execution.
-            </p>
-            <a href="http://vision-intelligence-feishu-ai.top" target="_blank" rel="noreferrer" data-en="Visit site" data-zh="访问站点">Visit site</a>
+            <div>
+              <h3>An improved data-driven predictive optimal control approach for designing hybrid electric vehicle energy management strategies</h3>
+              <p><strong>Cheng Yin</strong>, Xiangrui Zeng, Zhouping Yin</p>
+            </div>
+            <a href="https://doi.org/10.1016/j.apenergy.2024.123984" target="_blank" rel="noreferrer">Applied Energy 2024</a>
           </article>
           <article>
-            <span>Agent Safety</span>
-            <h3>dualkey-agent</h3>
-            <p
-              data-en="Approvals, deterministic policy, and signed receipts for AI agent actions."
-              data-zh="为 AI agent action 加入审批、确定性策略与签名回执。"
-            >
-              Approvals, deterministic policy, and signed receipts for AI agent actions.
-            </p>
-            <a href="https://github.com/wadeKeith/dualkey-agent" target="_blank" rel="noreferrer" data-en="Open project" data-zh="打开项目">Open project</a>
+            <div>
+              <h3>Does Optimal Control Always Benefit from Better Prediction? An Analysis Framework for Predictive Optimal Control</h3>
+              <p>Xiangrui Zeng, <strong>Cheng Yin</strong>, Zhouping Yin</p>
+            </div>
+            <a href="https://arxiv.org/abs/2405.02809" target="_blank" rel="noreferrer">arXiv 2024</a>
+          </article>
+          <article>
+            <div>
+              <h3>A Method to Improve the Performance of Reinforcement Learning Based on the Y Operator for a Class of Stochastic Differential Equation-Based Child-Mother Systems</h3>
+              <p><strong>Cheng Yin</strong>, Yifan Chen</p>
+            </div>
+            <a href="https://arxiv.org/abs/2311.04014" target="_blank" rel="noreferrer">arXiv 2023</a>
           </article>
         </div>
       </section>
 
       <section class="section open-section" id="opensource">
-        <div class="section-heading centered">
-          <p class="eyebrow" data-en="Open Source" data-zh="开源">Open Source</p>
-          <h2 data-en="Open systems with ownership carried across communities." data-zh="跨社区持续生长的开源系统。">
-            Open systems with ownership carried across communities.
-          </h2>
+        <div class="section-heading">
+          <h2 data-zh="参与的开源项目">Open-source contributions</h2>
         </div>
-        <div class="platform-tabs" role="tablist" aria-label="Open-source platforms">
-          <button class="tab is-active" type="button" data-platform="hf" role="tab" aria-selected="true">Hugging Face</button>
-          <button class="tab" type="button" data-platform="github" role="tab" aria-selected="false">GitHub</button>
-          <button class="tab" type="button" data-platform="modelscope" role="tab" aria-selected="false">ModelScope</button>
-        </div>
-        <div class="platform-panels">
-          <article class="platform-panel is-active" data-panel="hf">
-            <div>
-              <p class="platform-handle" data-en="Hugging Face · yinchenghust" data-zh="Hugging Face · yinchenghust">Hugging Face · yinchenghust</p>
-              <h3 data-en="Models & Robot Data" data-zh="模型与机器人数据">Models & Robot Data</h3>
-              <p
-                data-en="DeepThinkVLA checkpoints, LIBERO CoT data, and robot-learning assets are published on Hugging Face."
-                data-zh="DeepThinkVLA checkpoint、LIBERO CoT 数据与机器人学习资产集中发布在 Hugging Face。"
-              >
-                DeepThinkVLA checkpoints, LIBERO CoT data, and robot-learning assets are published on Hugging Face.
-              </p>
-            </div>
-            <ul class="repo-list">
-              <li><a href="https://huggingface.co/yinchenghust/deepthinkvla_base" target="_blank" rel="noreferrer">deepthinkvla_base</a><span>Robotics · 3B</span></li>
-              <li><a href="https://huggingface.co/yinchenghust/deepthinkvla_libero_cot_sft" target="_blank" rel="noreferrer">deepthinkvla_libero_cot_sft</a><span>SFT checkpoint</span></li>
-              <li><a href="https://huggingface.co/yinchenghust/deepthinkvla_libero_cot_rl" target="_blank" rel="noreferrer">deepthinkvla_libero_cot_rl</a><span>RL checkpoint</span></li>
-              <li><a href="https://huggingface.co/datasets/yinchenghust/libero_cot" target="_blank" rel="noreferrer">libero_cot</a><span>Embodied CoT dataset</span></li>
-            </ul>
+        <div class="contributions">
+          <article>
+            <h3><a href="https://github.com/XPolicyLab/XPolicyLab" target="_blank" rel="noreferrer">XPolicyLab</a></h3>
+            <p data-zh="我为 SimpleMemVLA 编写了评测适配器，支持在 RoboDojo 模拟环境中运行策略并复现评测。">I contributed the SimpleMemVLA adapter for evaluating the policy in RoboDojo simulation.</p>
+            <a href="https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/SimpleMemVLA" target="_blank" rel="noreferrer" data-zh="评测适配器">Evaluation adapter</a>
           </article>
-          <article class="platform-panel" data-panel="github">
-            <div>
-              <p class="platform-handle" data-en="GitHub · wadeKeith / OpenBMB" data-zh="GitHub · wadeKeith / OpenBMB">GitHub · wadeKeith / OpenBMB</p>
-              <h3 data-en="Code, Benchmarks & Agents" data-zh="代码、评测与 Agent">Code, Benchmarks & Agents</h3>
-              <p
-                data-en="Code repositories cover VLA, embodied AI curation, autonomous research, robot evaluation, and agent governance. DeepThinkVLA is counted here even though it now lives under OpenBMB."
-                data-zh="代码仓库覆盖 VLA、具身智能资源整理、自动研究、机器人评测与 agent governance。DeepThinkVLA 虽已转入 OpenBMB，仍计入这里的 GitHub 影响力统计。"
-              >
-                Code repositories cover VLA, embodied AI curation, autonomous research, robot evaluation, and agent governance. DeepThinkVLA is counted here even though it now lives under OpenBMB.
-              </p>
-            </div>
-            <ul class="repo-list">
-              <li><a href="https://github.com/OpenBMB/DeepThinkVLA" target="_blank" rel="noreferrer">OpenBMB/DeepThinkVLA</a><span data-en="Creator repo · 515 stars" data-zh="本人仓库 · 515 stars">Creator repo · 515 stars</span></li>
-              <li><a href="https://github.com/wadeKeith/autoresearch-qwen" target="_blank" rel="noreferrer">autoresearch-qwen</a><span>199 stars</span></li>
-              <li><a href="https://github.com/wadeKeith/Awesome-Embodied-AI" target="_blank" rel="noreferrer">Awesome-Embodied-AI</a><span>197 stars</span></li>
-              <li><a href="https://github.com/wadeKeith/interactive-robot-eval-wrapper" target="_blank" rel="noreferrer">interactive-robot-eval-wrapper</a><span>Robot eval</span></li>
-            </ul>
+          <article>
+            <h3><a href="https://github.com/OpenBMB/SimpleNav" target="_blank" rel="noreferrer">SimpleNav</a></h3>
+            <p data-zh="导航模型的训练和闭环评测工具，支持 OpenFly、TravelUAV、R2R-CE 等六个空中与地面导航基准。">Training and closed-loop evaluation for navigation models across six aerial and ground benchmarks, including OpenFly, TravelUAV and R2R-CE.</p>
+            <a href="https://simplenav.github.io/" target="_blank" rel="noreferrer" data-zh="项目与演示">Project and demos</a>
           </article>
-          <article class="platform-panel" data-panel="modelscope">
-            <div>
-              <p class="platform-handle" data-en="ModelScope · keithyc" data-zh="ModelScope · keithyc">ModelScope · keithyc</p>
-              <h3 data-en="Datasets & Model Weights" data-zh="数据集与模型权重">Datasets & Model Weights</h3>
-              <p
-                data-en="The ModelScope profile is a domestic distribution channel for many open robot-learning datasets, embodied CoT data, LeRobot/OpenX assets, and model weights."
-                data-zh="ModelScope 主页集中分发大量机器人学习数据集、具身 CoT 数据、LeRobot/OpenX 资产与模型权重，便于国内开发者直接下载和复用。"
-              >
-                The ModelScope profile is a domestic distribution channel for many open robot-learning datasets, embodied CoT data, LeRobot/OpenX assets, and model weights.
-              </p>
+          <article>
+            <h3><a href="https://github.com/OpenBMB/MiniCPM-Robot" target="_blank" rel="noreferrer">MiniCPM-Robot</a></h3>
+            <p data-zh="面向机器人本地部署的模型系列，包括 1.5B 参数的操作策略和 0.9B 参数的视觉目标跟踪模型。">Compact models for on-device robotics, including a 1.5B manipulation policy and a 0.9B visual tracker.</p>
+            <a href="https://huggingface.co/collections/openbmb/minicpm-robot" target="_blank" rel="noreferrer" data-zh="模型合集">Model collection</a>
+          </article>
+          <article>
+            <h3><a href="https://github.com/starVLA/starVLA" target="_blank" rel="noreferrer">StarVLA</a></h3>
+            <p data-zh="模块化的视觉语言动作模型训练框架。我修复了梯度累积时学习率调度与参数更新不同步的问题。">A modular framework for vision-language-action models. I fixed how the learning rate schedule advances during gradient accumulation.</p>
+            <div class="project-links">
+              <a href="https://github.com/starVLA/starVLA/pull/210" target="_blank" rel="noreferrer" data-zh="训练修复">Training fix</a>
+              <a href="https://arxiv.org/abs/2604.05014" target="_blank" rel="noreferrer" data-zh="社区论文">Community paper</a>
             </div>
-            <ul class="repo-list">
-              <li><a href="https://modelscope.cn/profile/keithyc" target="_blank" rel="noreferrer" data-en="36 public datasets" data-zh="36 个公开数据集">36 public datasets</a><span data-en="keithyc profile" data-zh="keithyc 主页">keithyc profile</span></li>
-              <li><a href="https://modelscope.cn/models/keithyc/deepthinkvla_base" target="_blank" rel="noreferrer">deepthinkvla_base</a><span data-en="model weights" data-zh="模型权重">model weights</span></li>
-              <li><a href="https://modelscope.cn/datasets/keithyc/libero_cot" target="_blank" rel="noreferrer">libero_cot</a><span data-en="embodied CoT data" data-zh="具身 CoT 数据">embodied CoT data</span></li>
-              <li><a href="https://modelscope.cn/datasets/keithyc/robotwin_processed_data" target="_blank" rel="noreferrer">robotwin_processed_data</a><span data-en="robot data" data-zh="机器人数据">robot data</span></li>
-              <li><a href="https://modelscope.cn/datasets/keithyc/bridge_lerobot" target="_blank" rel="noreferrer">bridge_lerobot</a><span>LeRobot / OpenX</span></li>
-              <li><a href="https://modelscope.cn/datasets/keithyc/fractal_lerobot" target="_blank" rel="noreferrer">fractal_lerobot</a><span>LeRobot</span></li>
-            </ul>
           </article>
         </div>
       </section>
 
-      <section class="section papers-section" id="papers">
+      <section class="section work-grid-section" id="resources">
         <div class="section-heading">
-          <p class="eyebrow" data-en="Publications" data-zh="论文">Publications</p>
-          <h2 data-en="All papers currently listed on Google Scholar." data-zh="Google Scholar 上列出的全部论文。">All papers currently listed on Google Scholar.</h2>
+          <h2 data-zh="工具与学习资料">Tools and learning resources</h2>
         </div>
-        <div class="paper-list">
+        <div class="work-grid">
           <article>
-            <div>
-              <h3>DeepThinkVLA: Enhancing Reasoning Capability of Vision-Language-Action Models</h3>
-              <p
-                data-en="Cheng Yin, Yankai Lin, Wang Xu, Sikyuen Tam, Xiangrui Zeng, Zhiyuan Liu, Zhouping Yin · arXiv 2025 · 12 citations on Google Scholar"
-                data-zh="尹诚、Yankai Lin、Wang Xu、Sikyuen Tam、Xiangrui Zeng、Zhiyuan Liu、Zhouping Yin · arXiv 2025 · Google Scholar 引用 12 次"
-              >
-                Cheng Yin, Yankai Lin, Wang Xu, Sikyuen Tam, Xiangrui Zeng, Zhiyuan Liu, Zhouping Yin · arXiv 2025 · 12 citations on Google Scholar
-              </p>
-            </div>
-            <a href="https://arxiv.org/abs/2511.15669" target="_blank" rel="noreferrer">arXiv</a>
+            <h3>Awesome-Embodied-AI</h3>
+            <p data-zh="与社区共同维护的具身智能索引，收录视觉语言动作模型、数据集、仿真器、评测基准与安全研究。">I co-maintain this guide to embodied AI papers, datasets, simulators, benchmarks and safety research.</p>
+            <a href="https://github.com/wadeKeith/Awesome-Embodied-AI" target="_blank" rel="noreferrer" data-zh="浏览资源">Browse the collection</a>
           </article>
           <article>
-            <div>
-              <h3>An improved data-driven predictive optimal control approach for designing hybrid electric vehicle energy management strategies</h3>
-              <p
-                data-en="Cheng Yin, Xiangrui Zeng, Zhouping Yin · Applied Energy 375, 123984 · 2024 · 5 citations on Google Scholar"
-                data-zh="尹诚、Xiangrui Zeng、Zhouping Yin · Applied Energy 375, 123984 · 2024 · Google Scholar 引用 5 次"
-              >
-                Cheng Yin, Xiangrui Zeng, Zhouping Yin · Applied Energy 375, 123984 · 2024 · 5 citations on Google Scholar
-              </p>
-            </div>
-            <a href="https://doi.org/10.1016/j.apenergy.2024.123984" target="_blank" rel="noreferrer">DOI</a>
+            <h3>RSI-Qwen</h3>
+            <p data-zh="让智能体修改 Qwen3-VL 的训练代码，固定 DocVQA 评测流程，只保留能提高验证集表现的改动。">An agent edits Qwen3-VL training code and keeps changes that improve DocVQA validation scores under a fixed evaluator.</p>
+            <a href="https://github.com/wadeKeith/RSI-Qwen" target="_blank" rel="noreferrer" data-zh="查看实验代码">Experiment code</a>
           </article>
           <article>
-            <div>
-              <h3>Does Optimal Control Always Benefit from Better Prediction? An Analysis Framework for Predictive Optimal Control</h3>
-              <p
-                data-en="Xiangrui Zeng, Cheng Yin, Zhouping Yin · arXiv 2024 · 1 citation on Google Scholar"
-                data-zh="Xiangrui Zeng、尹诚、Zhouping Yin · arXiv 2024 · Google Scholar 引用 1 次"
-              >
-                Xiangrui Zeng, Cheng Yin, Zhouping Yin · arXiv 2024 · 1 citation on Google Scholar
-              </p>
-            </div>
-            <a href="https://arxiv.org/abs/2405.02809" target="_blank" rel="noreferrer">arXiv</a>
+            <h3 data-zh="交互式机器人评测">Interactive robot evaluation</h3>
+            <p data-zh="评测机器人能否从失败中恢复、主动请求澄清，以及在必要时安全停止。">A lightweight evaluation wrapper for recovery, clarification, task duration and safe stopping.</p>
+            <a href="https://github.com/wadeKeith/interactive-robot-eval-wrapper" target="_blank" rel="noreferrer" data-zh="评测代码">Evaluation code</a>
           </article>
           <article>
-            <div>
-              <h3>StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing</h3>
-              <p data-en="StarVLA Community · arXiv 2026" data-zh="StarVLA Community · arXiv 2026">StarVLA Community · arXiv 2026</p>
+            <h3 data-zh="大语言模型与生成式基础模型">Large Language and Generative Foundation Models</h3>
+            <p data-zh="这本书介绍大语言模型与生成式基础模型的原理、系统与应用，提供中英文 PDF。">My bilingual book on large language models and generative foundation models.</p>
+            <div class="project-links">
+              <a href="/LLM_Book/" data-zh="书籍主页">Book</a>
+              <a href="/LLM_Book/book/book.pdf" data-zh="英文 PDF">EN PDF</a>
+              <a href="/LLM_Book/book/book_zh.pdf" data-zh="中文 PDF">ZH PDF</a>
+              <a href="https://doi.org/10.5281/zenodo.20691216" target="_blank" rel="noreferrer">DOI</a>
             </div>
-            <a href="https://arxiv.org/abs/2604.05014" target="_blank" rel="noreferrer">arXiv</a>
           </article>
           <article>
-            <div>
-              <h3>A Method to Improve the Performance of Reinforcement Learning Based on the Y Operator for a Class of Stochastic Differential Equation-Based Child-Mother Systems</h3>
-              <p data-en="Cheng Yin, Yifan Chen · arXiv 2023" data-zh="尹诚、Yifan Chen · arXiv 2023">Cheng Yin, Yifan Chen · arXiv 2023</p>
-            </div>
-            <a href="https://arxiv.org/abs/2311.04014" target="_blank" rel="noreferrer">arXiv</a>
+            <h3 data-zh="大模型学习之路">LLM learning roadmap</h3>
+            <p data-zh="从语言模型到多模态、智能体和具身智能的交互课程，配套参考文献和代码实验。">An interactive course with readings and coding labs on language models, multimodal learning, agents and embodied AI.</p>
+            <a href="/reference-learning/" data-zh="进入课程">Open the course</a>
           </article>
+          <article>
+            <h3>dualkey-agent</h3>
+            <p data-zh="为智能体操作提供审批流程、确定性规则和可验证的签名回执。">Approval workflows, deterministic policies and signed receipts for AI agent actions.</p>
+            <a href="https://github.com/wadeKeith/dualkey-agent" target="_blank" rel="noreferrer" data-zh="查看项目">View project</a>
+          </article>
+        </div>
+        <div class="release-links">
+          <h3 data-zh="模型与数据下载">Models and datasets</h3>
+          <div>
+            <strong>SimpleMemVLA</strong>
+            <a href="https://huggingface.co/collections/yinchenghust/simplememvla" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="https://github.com/OpenBMB/SimpleMemVLA#-data--checkpoints" target="_blank" rel="noreferrer" data-zh="ModelScope 镜像">ModelScope mirrors</a>
+            <a href="https://huggingface.co/yinchenghust/SimpleMemVLA-RoboDojo-Sim" target="_blank" rel="noreferrer">RoboDojo-Sim</a>
+          </div>
+          <div>
+            <strong>DeepThinkVLA</strong>
+            <a href="https://huggingface.co/collections/yinchenghust/deepthinkvla" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="https://huggingface.co/datasets/yinchenghust/libero_cot" target="_blank" rel="noreferrer">LIBERO CoT</a>
+            <a href="https://modelscope.cn/models/keithyc/deepthinkvla_base" target="_blank" rel="noreferrer">ModelScope</a>
+          </div>
+          <details>
+            <summary data-zh="模型权重和数据集直达链接">Individual checkpoints and datasets</summary>
+            <div>
+              <strong>DeepThinkVLA</strong>
+              <a href="https://huggingface.co/yinchenghust/deepthinkvla_base" target="_blank" rel="noreferrer" data-zh="基础模型">Base model</a>
+              <a href="https://huggingface.co/yinchenghust/deepthinkvla_libero_cot_sft" target="_blank" rel="noreferrer">LIBERO SFT</a>
+              <a href="https://huggingface.co/yinchenghust/deepthinkvla_libero_cot_rl" target="_blank" rel="noreferrer">LIBERO RL</a>
+            </div>
+            <div>
+              <strong>ModelScope</strong>
+              <a href="https://modelscope.cn/datasets/keithyc/libero_cot" target="_blank" rel="noreferrer">LIBERO CoT</a>
+              <a href="https://modelscope.cn/datasets/keithyc/robotwin_processed_data" target="_blank" rel="noreferrer">RoboTwin</a>
+              <a href="https://modelscope.cn/datasets/keithyc/bridge_lerobot" target="_blank" rel="noreferrer">Bridge LeRobot</a>
+              <a href="https://modelscope.cn/datasets/keithyc/fractal_lerobot" target="_blank" rel="noreferrer">Fractal LeRobot</a>
+            </div>
+          </details>
         </div>
       </section>
 
       <section class="zhihu-section" id="zhihu">
         <div class="zhihu-shell">
           <div class="zhihu-profile">
-            <img
-              src="https://picx.zhimg.com/v2-1d813680e5d495d1648ff8bfc13f94b4_xl.jpg?source=32738c0c&amp;needBackground=1"
-              alt="Zhihu profile avatar"
-            />
+            <h2 data-zh="研究随笔">Research notes</h2>
             <div>
-              <p class="eyebrow" data-en="Zhihu Writing" data-zh="知乎创作">Zhihu Writing</p>
-              <h2 data-en="Public notes from research and open-source building." data-zh="把研究和开源过程写给更多人看。">
-                Public notes from research and open-source building.
-              </h2>
-              <p
-                data-en="On Zhihu, I write about embodied AI, VLM agents, automated research, and open-source resources. The profile currently has 44 articles, 25 answers, 9 columns, and 858 followers."
-                data-zh="在知乎，我主要记录具身智能、VLM Agent、自动化科研和开源资源相关内容。目前主页公开显示 44 篇文章、25 个回答、9 个专栏和 858 位关注者。"
-              >
-                On Zhihu, I write about embodied AI, VLM agents, automated research, and open-source resources. The profile currently has 44 articles, 25 answers, 9 columns, and 858 followers.
-              </p>
-              <a href="https://www.zhihu.com/people/keith-80-24" target="_blank" rel="noreferrer" data-en="Open Zhihu profile" data-zh="打开知乎主页">
-                Open Zhihu profile
-              </a>
+              <p data-zh="我在知乎记录具身智能研究和开源实践，包括如何整理机器人学习资料、如何让智能体修改训练代码并验证实验结果。">On Zhihu, I write in Chinese about robot learning, curating open-source resources and building agents that run their own training experiments.</p>
+              <a href="https://www.zhihu.com/people/keith-80-24" target="_blank" rel="noreferrer" data-zh="在知乎阅读">Read on Zhihu</a>
             </div>
-          </div>
-          <div class="zhihu-stats" aria-label="Zhihu public stats">
-            <div><strong>44</strong><span data-en="Articles" data-zh="文章">Articles</span></div>
-            <div><strong>25</strong><span data-en="Answers" data-zh="回答">Answers</span></div>
-            <div><strong>1.3K</strong><span data-en="Upvotes" data-zh="赞同">Upvotes</span></div>
-            <div><strong>3.1K</strong><span data-en="Favorites" data-zh="收藏">Favorites</span></div>
-          </div>
-          <div class="zhihu-pins">
-            <article>
-              <span data-en="Pinned note" data-zh="置顶动态">Pinned note</span>
-              <h3 data-en="An agent that can tune VLMs by itself" data-zh="一个能自己微调 VLM 的 Agent">
-                An agent that can tune VLMs by itself
-              </h3>
-              <p
-                data-en="A public note about AutoResearch-Qwen: an agent loop that reads repositories, edits training code, runs experiments, evaluates results, and keeps score-improving changes."
-                data-zh="围绕 AutoResearch-Qwen 的公开动态：让 Agent 读 repo、改训练代码、跑实验、做评测，并保留真正涨分的改动。"
-              >
-                A public note about AutoResearch-Qwen: an agent loop that reads repositories, edits training code, runs experiments, evaluates results, and keeps score-improving changes.
-              </p>
-              <div class="zhihu-tags">
-                <span>Agent</span><span>VLM</span><span>Qwen</span><span>Self-improving AI</span>
-              </div>
-            </article>
-            <article>
-              <span data-en="Pinned note" data-zh="置顶动态">Pinned note</span>
-              <h3 data-en="A living knowledge base for embodied AI" data-zh="具身智能方向的前沿研究知识库">
-                A living knowledge base for embodied AI
-              </h3>
-              <p
-                data-en="A note introducing Awesome-Embodied-AI as a collaborative research map for embodied intelligence, large models, humanoid robots, and multimodal systems."
-                data-zh="介绍 Awesome-Embodied-AI：一个面向具身智能、大模型、人形机器人和多模态系统的协作式研究图谱。"
-              >
-                A note introducing Awesome-Embodied-AI as a collaborative research map for embodied intelligence, large models, humanoid robots, and multimodal systems.
-              </p>
-              <div class="zhihu-tags">
-                <span data-en="Embodied AI" data-zh="具身智能">Embodied AI</span><span data-en="Large Models" data-zh="大模型">Large Models</span><span data-en="Humanoid Robots" data-zh="人形机器人">Humanoid Robots</span>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -496,26 +343,26 @@
             Travel, architecture, light, water, and long walks keep me sensitive to the physical world I want intelligent systems to understand.
           </p>
         </div>
-        <div class="photo-wall" aria-label="Life photo gallery">
+        <div class="photo-wall" aria-label="Life photo gallery" data-label-zh="旅行照片">
           <figure class="photo-large">
-            <img src="assets/life/san-francisco-street.jpg" alt="Sunny street with flowers" />
+            <img src="assets/life/san-francisco-street.jpg" loading="lazy" decoding="async" alt="Sunny street with flowers" data-alt-zh="旧金山街道上的花与阳光" />
             <figcaption data-en="Walking through cities." data-zh="在城市中行走。">Walking through cities.</figcaption>
           </figure>
           <figure>
-            <img src="assets/life/desert-overlook.jpg" alt="Desert overlook" />
+            <img src="assets/life/desert-overlook.jpg" loading="lazy" decoding="async" alt="Desert overlook" data-alt-zh="远眺沙漠" />
             <figcaption data-en="Chasing open horizons." data-zh="追逐开阔的地平线。">Chasing open horizons.</figcaption>
           </figure>
           <figure>
-            <img src="assets/life/white-mosque.jpg" alt="White architecture and sky" />
+            <img src="assets/life/white-mosque.jpg" loading="lazy" decoding="async" alt="White architecture and sky" data-alt-zh="蓝天下的白色建筑" />
             <figcaption data-en="Finding calm in geometry." data-zh="在几何与光影里获得平静。">Finding calm in geometry.</figcaption>
           </figure>
           <figure>
-            <img src="assets/life/waterfront.jpg" alt="Waterfront travel moment" />
+            <img src="assets/life/waterfront.jpg" loading="lazy" decoding="async" alt="Waterfront travel moment" data-alt-zh="水边的旅行瞬间" />
             <figcaption data-en="Blue water, bright days." data-zh="蓝色水面与明亮日子。">Blue water, bright days.</figcaption>
           </figure>
         </div>
         <div class="life-video">
-          <video src="assets/life/travel-clip.mp4" controls muted playsinline preload="metadata"></video>
+          <video src="assets/life/travel-clip.mp4" controls muted playsinline preload="none" aria-label="Travel clip" data-label-zh="旅行短片"></video>
           <p
             data-en="A short travel clip from the same photo collection."
             data-zh="来自同一组生活素材的旅行短片。"
@@ -528,30 +375,27 @@
       <section class="contact-section" id="contact">
         <div class="contact-inner">
           <div>
-            <p class="eyebrow" data-en="Contact" data-zh="联系">Contact</p>
-            <h2
-              data-en="Open to conversations around embodied intelligence, VLA, robot learning, edge vision models, and research automation."
-              data-zh="欢迎围绕具身智能、VLA、机器人学习、端侧视觉模型与研究自动化交流。"
-            >
-              Open to conversations around embodied intelligence, VLA, robot learning, edge vision models, and research automation.
-            </h2>
+            <h2 data-zh="联系我">Get in touch</h2>
+            <p data-zh="欢迎交流机器人记忆、推理和真机评测，也欢迎给开源项目提建议。">I’d love to hear about your work on robot memory, reasoning and real-world evaluation.</p>
+            <a class="email" href="mailto:yinchenghust@outlook.com">yinchenghust@outlook.com</a>
           </div>
           <div class="contact-links">
-            <a href="mailto:yinchenghust@outlook.com">yinchenghust@outlook.com</a>
             <a href="https://github.com/wadeKeith" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://scholar.google.com/citations?user=Qc0js-IAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
-            <a href="https://www.zhihu.com/people/keith-80-24" target="_blank" rel="noreferrer">Zhihu</a>
+            <a href="https://scholar.google.com/citations?user=Qc0js-IAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
             <a href="https://orcid.org/0009-0001-7171-3257" target="_blank" rel="noreferrer">ORCID</a>
+            <a href="https://huggingface.co/yinchenghust" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="https://modelscope.cn/profile/keithyc" target="_blank" rel="noreferrer">ModelScope</a>
+            <a href="https://www.zhihu.com/people/keith-80-24" target="_blank" rel="noreferrer" data-zh="知乎">Zhihu</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p><strong>Cheng Yin</strong> · Embodied AI / VLA / Robot Learning</p>
-      <p>Hosted on GitHub Pages · <span id="year"></span></p>
+      <p>© <span id="year">2026</span> Cheng Yin</p>
+      <a class="callout" href="mailto:yinchenghust@outlook.com">Better Call Cheng Yin</a>
+      <a href="#top" data-zh="返回顶部">Back to top</a>
     </footer>
-
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261223" defer></script>
   </body>
 </html>

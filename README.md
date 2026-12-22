@@ -2,9 +2,9 @@
 
 Static bilingual personal homepage for `yincheng429.cn`, designed for GitHub Pages.
 
-The page defaults to English and includes a top-right Chinese/English switch. It uses the `assets/life/` media files for the life/travel section; the raw `assets/personal-photo/` source folder is ignored by git. The Zhihu section summarizes public profile stats and pinned-note themes without copying long post bodies.
+The English and Chinese versions share a single static page. Visitors can switch languages in the header. The page features first-author work on SimpleMemVLA and DeepThinkVLA, the JustRUA collaboration, and contributions to open-source robotics projects.
 
-Profile copy highlights Ph.D. training across HUST, Tsinghua THUNLP, and Beijing Zhongguancun Academy. GitHub impact counts `OpenBMB/DeepThinkVLA` as Cheng Yin's repository after its transfer to OpenBMB, so total public GitHub stars are shown as 900+.
+The two videos in `assets/research/` are original successful runs from the [SimpleMemVLA release](https://github.com/OpenBMB/SimpleMemVLA/tree/4fbdf70ded1d0556a7141cd1f88ef04f5c0dd27e/assets). The displayed counts cover all trials for each task. Travel photos and video live in `assets/life/`.
 
 ## Local preview
 
@@ -41,7 +41,9 @@ After DNS resolves, enable `Enforce HTTPS` in GitHub Pages.
 
 - GitHub: https://github.com/wadeKeith
 - Google Scholar: https://scholar.google.com/citations?user=Qc0js-IAAAAJ&hl=en
-- Project site: http://vision-intelligence-feishu-ai.top
+- [SimpleMemVLA](https://github.com/OpenBMB/SimpleMemVLA)
+- [DeepThinkVLA](https://proceedings.colm.cc/paper_files/paper/2026/hash/9154c470923943f6268a7a9f961f8d66-Abstract-Conference.html)
+- [JustRUA](https://zefanw.github.io/JustRUA/)
 - Hugging Face: https://huggingface.co/yinchenghust
 - ModelScope: https://modelscope.cn/profile/keithyc
 - Zhihu: https://www.zhihu.com/people/keith-80-24

@@ -1,54 +1,68 @@
 const header = document.querySelector("[data-header]");
-const tabs = document.querySelectorAll("[data-platform]");
-const panels = document.querySelectorAll("[data-panel]");
-const year = document.querySelector("#year");
+const menu = document.querySelector(".menu-toggle");
+const languages = document.querySelector(".language-switch");
 const languageButtons = document.querySelectorAll("[data-lang-switch]");
-const translatable = document.querySelectorAll("[data-en][data-zh]");
+const translatable = document.querySelectorAll("[data-zh]");
+
+document.querySelector("#year").textContent = new Date().getFullYear();
 
 const setLanguage = (language) => {
-  const lang = language === "zh" ? "zh" : "en";
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.body.dataset.lang = lang;
+  const chinese = language === "zh";
+  document.documentElement.lang = chinese ? "zh-CN" : "en";
+  document.title = chinese ? "尹诚 | 机器人学习与具身智能" : "Cheng Yin | Robot learning and embodied AI";
 
   translatable.forEach((element) => {
-    element.textContent = element.dataset[lang];
+    element.dataset.en ??= element.textContent.trim();
+    element.textContent = chinese ? element.dataset.zh : element.dataset.en;
   });
-
+  document.querySelectorAll("[data-label-zh]").forEach((element) => {
+    element.dataset.labelEn ??= element.getAttribute("aria-label");
+    element.setAttribute("aria-label", chinese ? element.dataset.labelZh : element.dataset.labelEn);
+  });
+  document.querySelectorAll("[data-alt-zh]").forEach((image) => {
+    image.dataset.altEn ??= image.alt;
+    image.alt = chinese ? image.dataset.altZh : image.dataset.altEn;
+  });
   languageButtons.forEach((button) => {
-    const isActive = button.dataset.langSwitch === lang;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
+    const active = button.dataset.langSwitch === document.documentElement.lang.slice(0, 2);
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
-
 };
 
-if (year) {
-  year.textContent = new Date().getFullYear();
+let preferredLanguage = "en";
+try {
+  preferredLanguage = localStorage.getItem("language");
+} catch {
+  // The page also works when the browser blocks storage.
 }
+setLanguage(preferredLanguage);
+languages.hidden = false;
 
-window.addEventListener("scroll", () => {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
-});
-
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const platform = tab.dataset.platform;
-
-    tabs.forEach((item) => {
-      const isActive = item === tab;
-      item.classList.toggle("is-active", isActive);
-      item.setAttribute("aria-selected", String(isActive));
-    });
-
-    panels.forEach((panel) => {
-      panel.classList.toggle("is-active", panel.dataset.panel === platform);
-    });
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.langSwitch);
+    try {
+      localStorage.setItem("language", button.dataset.langSwitch);
+    } catch {
+      // Keep the selection for this page view.
+    }
   });
 });
 
-languageButtons.forEach((button) => {
-  button.addEventListener("click", () => setLanguage(button.dataset.langSwitch));
+menu.hidden = false;
+menu.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
 });
 
-setLanguage("en");
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target) || event.target.closest("a")) {
+    menu.setAttribute("aria-expanded", "false");
+  }
+});
+header.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+  }
+});
