@@ -15,6 +15,10 @@ const setLanguage = (language) => {
     element.dataset.en ??= element.textContent.trim();
     element.textContent = chinese ? element.dataset.zh : element.dataset.en;
   });
+  document.querySelectorAll("[data-href-zh]").forEach((link) => {
+    link.dataset.hrefEn ??= link.href;
+    link.href = chinese ? link.dataset.hrefZh : link.dataset.hrefEn;
+  });
   document.querySelectorAll("[data-label-zh]").forEach((element) => {
     element.dataset.labelEn ??= element.getAttribute("aria-label");
     element.setAttribute("aria-label", chinese ? element.dataset.labelZh : element.dataset.labelEn);

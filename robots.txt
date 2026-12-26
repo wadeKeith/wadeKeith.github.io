@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: http://yincheng429.cn/sitemap.xml
+Sitemap: https://yincheng429.cn/vision-intelligence/sitemap.xml
