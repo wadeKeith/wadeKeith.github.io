@@ -192,3 +192,4 @@ footer.shell{font-size:12px;color:var(--muted);padding:24px 0}
  footer{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#resourceData{display:grid;gap:10px}#resourceData .meter{margin:5px 0 9px}#resourceData .mini{flex-wrap:wrap;gap:4px;margin-top:9px}

@@ -20,7 +20,8 @@ const tag=s=>`<span class="tag ${s}">${facts[s]||'未知'}</span>`;
 const mny=(x,u='¥')=>x==null?'未提供':u+Number(x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:u==='$'&&Number(x)%0.01?4:2});
 const title=(text,extra='')=>`<div class="row"><h2>${text}</h2>${extra}</div>`;
 const hint=s=>`<p class="hint">${esc(s)}</p>`;
-const detailLink=(hash,text)=>local?`<a href="/details#${hash}" class="link">${text} ›</a>`:'';
+const detailLink=(hash,text)=>local?`<a href="/details#${hash}" class="link">${text} ›</a>`:
+  `<button class="link" data-resource="${hash}">${text} ›</button>`;
 let session='', d=null, disconnected=false,filter='active',picked=new Set(),cited=new Set(),meetingReady=false,busy=false;
 let activeDialog='',timer=0,mode='',readSeq=0,sessionTimer;
 const guest=()=>!local&&!session;
@@ -183,6 +184,30 @@ function renderResources(){
 
 function related(a){
   return (a.links||[]).filter(l=>l.kind!=='visit'&&l.gpus.length&&d.nodes?.some(n=>n.id===l.host&&n.status==='online'&&!disconnected&&d.time-n.ts<35));
+}
+function resourceDetail(view){
+  if(!session||!d||guest())return '';
+  if(disconnected)return hint('数据源离线，请等待重新连接。');
+  if(view==='home'){
+    return d.nodes.map(n=>{
+      const ok=n.status==='online'&&d.time-n.ts<35;
+      return `<section class="entry"><b>${esc(n.id.split('-').at(-1))}　${ok?esc(n.gpus[0]?.name||'设备'):'未连接'}</b>
+        ${ok?hint('CPU '+(n.cpu??'—')+'%　内存 '+(n.memUsed??'—')+' / '+(n.memTotal??'—')+' GiB　'+timestamp(n.ts)):''}
+        ${ok?n.gpus.map(g=>`<div class="row mini"><span>GPU ${g.index}　${g.util??'—'}%</span><span>${g.used??'—'} / ${g.total??'—'} GiB</span><span>${g.temp??'—'} °C</span></div>${meter(g.util,'mint')}`).join(''):''}</section>`;
+    }).join('')||hint('暂无在线设备');
+  }
+  if(view==='pools'){
+    if(d.cloud.error||d.time-d.cloud.ts>65)return hint('资源池数据已过期');
+    return hint('授权池优先使用 normal 或 high。只有确认所有授权池均无可用 GPU 后，才可在其他支持的池使用可被抢占模式。')+
+      d.cloud.pools.filter(p=>p.authorized||p.free).map(p=>`<div class="entry"><div class="row"><b>${esc(p.name)}</b><small>${p.authorized?'已授权':'其他池'}</small></div>
+        ${hint(p.cluster+' · '+p.gpu+'　空闲 '+p.free+' / '+p.capacity+(p.authorized?'　可尝试抢占 '+p.reclaim:''))}</div>`).join('');
+  }
+  return d.endpoints.map(e=>{
+    const q=d.quotas.apis?.entries?.[e.id];
+    const info=q?.status==='ok'&&d.time-d.quotas.apis.ts<130?(q.unlimited?'密钥无限额':'密钥剩余 '+mny(q.remaining,'$')+' · 上限 '+mny(q.total,'$')):q?.detail;
+    return `<div class="entry"><div class="row"><b>${esc(e.name)}</b><small>${e.enabled?'已启用':'停用'}</small></div>
+       ${hint(e.models+' 个允许的模型 · '+(info||'余额暂不可读'))}</div>`;
+  }).join('')+hint('口令与 API Key 只允许在主机管理，远端不返回密钥。');
 }
 function personCard(a){
   const {plan}=a;
@@ -363,6 +388,7 @@ function render(){
   if(view==='home')team();
   else{$('#tools').innerHTML='';meeting()}
   if(activeDialog.startsWith('chat/')&&$('#threadPosts'))$('#threadPosts').innerHTML=threadPosts(activeDialog.slice(5));
+  if(activeDialog.startsWith('resource/')&&$('#resourceData'))$('#resourceData').innerHTML=resourceDetail(activeDialog.slice(9));
 }
 document.addEventListener('change',e=>{
   const {who,cite}=e.target.dataset;
@@ -373,6 +399,10 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const item=button.dataset;
+  if(item.resource&&session){
+    show(({home:'逐卡明细',pools:'资源池余量',api:'模型入口与额度'})[item.resource],
+      '<div id="resourceData">'+resourceDetail(item.resource)+'</div>','resource/'+item.resource);
+  }
   if(item.filter){filter=item.filter;team()}
   if(item.inspect)inspect(participant(item.inspect));
   if(item.plan)edit(participant(item.plan));
