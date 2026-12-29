@@ -23,7 +23,7 @@ const hint=s=>`<p class="hint">${esc(s)}</p>`;
 const detailLink=(hash,text)=>local?`<a href="/details#${hash}" class="link">${text} ›</a>`:
   `<button class="link" data-resource="${hash}">${text} ›</button>`;
 let session='', d=null, disconnected=false,filter='active',picked=new Set(),cited=new Set(),meetingReady=false,busy=false;
-let activeDialog='',timer=0,mode='',readSeq=0,sessionTimer;
+let activeDialog='',timer=0,mode='',readSeq=0,sessionTimer,resourceOpen=false;
 const guest=()=>!local&&!session;
 const participant=id=>d.leads.find(a=>a.id===id);
 const editable=a=>!guest()&&!disconnected&&a.writable;
@@ -179,6 +179,15 @@ function renderResources(){
   if([llm,apis,codex].some(q=>q?.stale))data+=hint('部分额度查询失败，暂时保留最近一次读数。');
   if(disabled.length)data+=hint(disabled.length+' 个未启用入口不参与额度计算');
   return data+'<small class="muted">每分钟查询一次。共享预算不重复相加。</small></section>';
+}
+function resourceStrip(){
+  const offline=disconnected||d.time-d.agentTs>12;
+  const online=d.nodes?.filter(n=>n.status==='online'&&d.time-n.ts<35)||[];
+  const cards=guest()?d.compute.cards:sum(online,n=>n.gpus.length);
+  const nodes=guest()?d.compute.online:online.length;
+  const info=offline||!nodes?'等待实时采样':nodes+' 台在线　'+cards+' 张卡　'+d.leads.filter(running).length+' 项执行中';
+  return `<button id="resourceStrip" aria-expanded="${resourceOpen}">
+    <span><b>资源</b>　${esc(info)}</span><span class="link">${resourceOpen?'收起 ▴':'展开 ▾'}</span></button>`;
 }
 
 
@@ -384,7 +393,8 @@ function render(){
   for(const el of document.querySelectorAll('nav a'))el.classList.toggle('selected',el.hash==='#'+view);
   $('#viewTitle').textContent=view==='meeting'?'项目会议':'项目负责人';
   $('#team').hidden=view!=='home';$('#meeting').hidden=view!=='meeting';
-  $('#resources').innerHTML=renderResources();
+  $('#resources').classList.toggle('expanded',resourceOpen);
+  $('#resources').innerHTML=resourceStrip()+renderResources();
   if(view==='home')team();
   else{$('#tools').innerHTML='';meeting()}
   if(activeDialog.startsWith('chat/')&&$('#threadPosts'))$('#threadPosts').innerHTML=threadPosts(activeDialog.slice(5));
@@ -399,6 +409,7 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const item=button.dataset;
+  if(button.id==='resourceStrip'){resourceOpen=!resourceOpen;render();return}
   if(item.resource&&session){
     show(({home:'逐卡明细',pools:'资源池余量',api:'模型入口与额度'})[item.resource],
       '<div id="resourceData">'+resourceDetail(item.resource)+'</div>','resource/'+item.resource);
