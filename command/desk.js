@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const local=location.origin==='http://127.0.0.1:8765';
-const api='http://127.0.0.1:8765';
+const api=location.origin;
 const facts={running:'进行中',waiting:'等待中',idle:'静默',done:'本轮完成',unknown:'待核实',error:'异常',stale:'数据过期'};
 const delivery={sending:'正在投递',queued:'已排队',sent:'等待回执',received:'已收到',progress:'已发进展',answered:'已回复',unconfirmed:'投递未确认',failed:'未发出'};
 const paint=['#60dfbf','#ffb475','#aaa5fa','#71c2ff','#e697ce','#b0d879'];
@@ -22,7 +22,7 @@ const title=(text,extra='')=>`<div class="row"><h2>${text}</h2>${extra}</div>`;
 const hint=s=>`<p class="hint">${esc(s)}</p>`;
 const detailLink=(hash,text)=>local?`<a href="/details#${hash}" class="link">${text} ›</a>`:'';
 let session='', d=null, disconnected=false,filter='active',picked=new Set(),cited=new Set(),meetingReady=false,busy=false;
-let activeDialog='',timer=0,mode='',readSeq=0;
+let activeDialog='',timer=0,mode='',readSeq=0,sessionTimer;
 const guest=()=>!local&&!session;
 const participant=id=>d.leads.find(a=>a.id===id);
 const editable=a=>!guest()&&!disconnected&&a.writable;
@@ -41,13 +41,20 @@ $('#close').onclick=closeModal;
 $('#modal').onclose=()=>{$('#dialogContent').replaceChildren();activeDialog=''};
 function error(text){if($('#feedback'))$('#feedback').textContent=text;else toast(text)}
 async function request(path,body){
+  if(!local){
+    const op=path==='/api/session'?'login':path.slice(5);
+    const reply=await secureDesk.send(op,body,session);
+    if(reply.status===401)resetAccess();
+    if(reply.status>=400)throw Error(reply.data.error||'操作未成功');
+    return reply.data;
+  }
   const headers={};
   if(session)headers.Authorization='Bearer '+session;
   if(body){headers['Content-Type']='application/json';headers['X-Agent-HQ']='settings'}
   let r;
   try{r=await fetch(api+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,
        referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(11000)})}
-  catch{throw Error('无法连接本机指挥部。请在指挥部 Mac 上启动服务，并允许浏览器访问本地网络。')}
+  catch{throw Error('本机服务暂时不可用，正在重新连接。')}
   const value=await r.json();
   if(!r.ok){
     if(r.status===401)resetAccess();
@@ -56,10 +63,12 @@ async function request(path,body){
   return value;
 }
 function resetAccess(){
+  clearTimeout(sessionTimer);
+  if(!local)secureDesk.clear();
   session='';picked.clear();cited.clear();meetingReady=false;mode='';readSeq++;
   $('#agenda').value=$('#agenda').defaultValue;$('#topic').value=$('#topic').defaultValue;
   if($('#modal').open)closeModal();
-  if(!local){d=null;$('#team').replaceChildren();$('#resources').replaceChildren();$('#meetingPick').replaceChildren();$('#notice').hidden=true}
+  if(!local){d=null;$('#team').replaceChildren();$('#resources').replaceChildren();$('#meetingPick').replaceChildren();$('#notice').hidden=true;$('.meetingForm').hidden=true;$('#tools').replaceChildren()}
   else if(d)d.posts=[];
   $('#rounds').replaceChildren();
   $('#lock').textContent='解锁指挥';
@@ -68,18 +77,13 @@ async function refresh(){
   if(busy)return;
   const seq=++readSeq;busy=true;
   try{
-    let next;
-    if(guest()){
-      const r=await fetch('./snapshot.json',{cache:'no-store'});
-      if(!r.ok)throw Error('公开快照尚未同步');
-      next=await r.json();
-    }else next=await request('/api/desk');
+    const next=await request(guest()?'/api/public':'/api/desk');
     if(seq!==readSeq)return;
     if(session&&!next.unlocked){resetAccess();toast('本次解锁已到期');return}
     d=next;disconnected=false;
   }catch(ex){
     disconnected=true;
-    if(!d){$('#resources').innerHTML=hint(ex.message);$('#team').innerHTML=hint('正在等待下次刷新')}
+    if(!d){$('#connection').textContent='正在重连';$('#resources').innerHTML=hint(ex.message);$('#team').innerHTML=hint('正在等待下次刷新')}
     if(!local&&guest()&&seq!==readSeq)setTimeout(renew,0);
   }finally{busy=false}
   render();
@@ -89,10 +93,10 @@ async function renew(){
   await refresh();
 }
 function unlock(){
-  show('进入指挥模式',`<p>${local?'本机默认只读，解锁后可以向负责人下达要求、编辑 OKR 和主持会议。':'请在运行指挥部的 Mac 上操作。密码只交给本机服务验证，其他设备仍为公开只读模式。'}</p>
-    <form id="signIn"><label>指挥密码<input id="password" type="password" maxlength="128" required autocomplete="off" placeholder="粘贴本机指挥密码"></label>
-    <p>在 Mac 双击「查看指挥密码.command」，或在终端使用 <code>agent-hq password</code>。解锁有效期为 30 分钟。</p>
-    <div class="row"><button class="primary" type="submit">验证并解锁</button>${!local?'<a class="link" href="'+api+'/" target="_blank" rel="noreferrer">打开本机版 ↗</a>':''}</div></form>`,'login');
+  show('进入指挥模式',`<p>解锁后可查看完整进展、账户额度和会议记录，向负责人提出要求或主持会议。</p>
+    <form id="signIn"><label>指挥密码<input id="password" type="password" maxlength="128" required autocomplete="off" placeholder="输入你设置的指挥密码"></label>
+    <p>任何设备均可登录。授权 30 分钟后失效，使用公共设备请及时锁定。</p>
+    <div class="row"><button class="primary" type="submit">验证并解锁</button></div></form>`,'login');
   $('#password').focus();
   $('#signIn').onsubmit=async e=>{
     e.preventDefault();const button=e.submitter;button.disabled=true;
@@ -101,6 +105,8 @@ function unlock(){
       const result=await request('/api/session',{password:secret});
       if(activeDialog!=='login')return;
       session=result.session;closeModal();mode='';filter='active';
+      clearTimeout(sessionTimer);
+      sessionTimer=setTimeout(()=>{resetAccess();renew();toast('已自动锁定')},result.expiresIn*1000);
       if(!local)meetingReady=false;
       await renew();toast('已解锁指挥模式');
     }catch(ex){error(ex.message)}finally{button.disabled=false}
@@ -117,11 +123,18 @@ function quotaLine(label,value,sub,ratio,tone=''){
 }
 function renderResources(){
   if(guest()){
-    return `<div class="deskTop"><h1>资源</h1><span class="tag">公开摘要</span></div>
-      <section class="block">${title('计算资源')}<div class="publicValue">${esc(d.compute)}</div>
-      <p>公开页隐藏具体设备、进程、配额和运行参数。</p></section>
-      <section class="block">${title('模型资源')}${['LLM-Center','GPT API','Codex'].map(n=>quotaLine(n,'私有','余额与调用信息仅限指挥模式')).join('')}</section>
-      <button class="outline wide" data-unlock>在指挥部 Mac 上解锁</button>`;
+    const c=d.compute,live=!disconnected&&c.sample&&d.time-c.sample<35;
+    return `<div class="deskTop"><h1>资源</h1><span class="tag ${live?'running':''}">${live?'实时汇总':'等待采样'}</span></div>
+      <section class="block compute">${title('计算资源','<small>'+timestamp(c.sample)+'</small>')}
+      <div class="figures"><div><b>${live?c.online:'—'}</b><small>在线节点</small></div><div><b>${live?c.cards:'—'}</b><small>GPU</small></div>
+      <div><b class="mint">${d.leads.filter(a=>a.state==='running').length}</b><small>执行中</small></div></div>
+      ${quotaLine('平均 GPU 负载',live&&c.load!=null?c.load+'%':'—','',live?c.load:null,'mint')}
+      ${quotaLine('显存占用',live&&c.memory!=null?c.memory+'%':'—','',live?c.memory:null,'blue')}
+      ${hint('设备、进程与卡号仅在解锁后可见。')}</section>
+      <section class="block quotaBlock">${title('额度数据源')}
+      ${[['llm','LLM-Center'],['apis','GPT API'],['codex','Codex']].map(([k,n])=>quotaLine(n,d.channels[k]&&!disconnected?'已同步':'等待同步','',null,d.channels[k]&&!disconnected?'mint':'')).join('')}
+      ${hint('解锁后查看余额与重置时间。')}</section>
+      <button class="outline wide" data-unlock>解锁指挥</button>`;
   }
   const healthy=!disconnected&&d.cloud.ts&&!d.cloud.error&&d.time-d.cloud.ts<65;
   const allowed=healthy?d.cloud.pools.filter(p=>p.authorized):[];
@@ -180,8 +193,8 @@ function personCard(a){
   const model=a.model?(a.source+' · '+a.model):a.source;
   return `<article class="person block" data-k="${esc(a.id)}" style="--hue:${paint[idHue(a.id)]}">
   <div class="identity">${robot(a)}<div><small class="domain">${esc(plan.area)}</small><h2>${esc(plan.title)}</h2></div>
-    <div class="right">${tag(a.state)}<small>${guest()?'快照':age(a.ts)}</small></div></div>
-  <div class="update"><p>${esc(display)}</p></div>
+    <div class="right">${tag(disconnected?'stale':a.state)}<small>${age(a.ts)}</small></div></div>
+  <div class="update"><p>${a.phase?'<b class="mint">'+esc(a.phase)+'　</b>':''}${esc(display)}</p></div>
   ${!guest()?`<div class="hardware"><span>${esc(model||'模型待核实')}</span>
      <button data-inspect="${esc(a.id)}">${links.length?links.length+' 台关联 · '+sum(links,l=>l.gpus.length)+' 张卡':'任务详情'} ›</button></div>`:''}
   <div class="goal"><div class="row"><b>本轮目标</b><small>${plan.draft?'OKR 草案':completed+' / '+plan.results.length+' 项验收'}</small></div>
@@ -327,14 +340,14 @@ function render(){
   if(mode!==view){mode=view;window.scrollTo(0,0)}
   const open=d.leads.filter(active).length;
   $('#peopleN').textContent=open;
-  $('#connection').textContent=guest()?'官网快照':disconnected?'连接中断':timestamp(d.time)+' 更新';
-  $('#connection').classList.toggle('on',!guest()&&!disconnected);
+  $('#connection').textContent=disconnected?'连接中断':timestamp(d.time)+' 更新';
+  $('#connection').classList.toggle('on',!disconnected);
   $('#lock').textContent=session?'锁定指挥':'解锁指挥';
-  $('#foot').textContent=guest()?'官网只读 · 脱敏快照，不包含内部会话与余额':'本机监控 · 刷新不调用模型 · 主动发送可能产生费用';
+  $('#foot').textContent=guest()?'实时只读 · 刷新不调用模型':'实时监控 · 刷新不调用模型 · 主动发送可能产生费用';
   const alerts=[];
-  if(guest())alerts.push('公开只读快照　'+stamp(d.time)+' 采集。仅在运行指挥部的 Mac 上解锁，才会加载实时私有数据。');
+  if(guest())alerts.push(disconnected?'实时连接已中断。正在重新连接，旧数据不代表当前运行情况。':'实时只读模式　·　解锁后可查看完整任务、下达要求和召开项目会议。');
   else{
-    if(disconnected)alerts.push('本机服务连接中断。当前显示上次快照，禁止发送。');
+    if(disconnected)alerts.push('实时连接中断。当前数据可能已过期，暂停发送。');
     else if(d.time-d.agentTs>12)alerts.push('会话数据正在同步，暂不可发送。');
     if(!d.cloud.error&&d.cloud.ts&&d.time-d.cloud.ts<65){
       const soon=d.cloud.jobs.filter(j=>j.deadline).map(j=>({id:j.id,left:(Date.parse(j.deadline)/1000-Date.now()/1000)/60})).filter(j=>j.left>0&&j.left<30).sort((a,b)=>a.left-b.left);
@@ -372,10 +385,10 @@ document.addEventListener('click',e=>{
 });
 $('#guide').onclick=()=>show('数据来源与权限',`<h3>资源</h3><p>Cybertron 每 25 秒读取授权池。GPU 进程约每 12 秒采样，空闲配额和可回收候选分开统计。账号及密钥用量每分钟读取，未知额度不会显示为零。</p>
  <h3>负责人</h3><p>展示近 24 小时的主会话及仍在进行的任务。当前进展取自面向用户的公开记录，静默表示缺少新事件。目标为可编辑草案，不自动宣称达标。</p>
- <h3>权限</h3><p>官网提供脱敏快照。指挥模式仅连接本机，解锁 30 分钟后失效。外部模型以及项目负责人不会因打开页面被唤醒。会议与指令需要预览和确认。</p>`);
+ <h3>权限</h3><p>官网实时显示脱敏汇总。指挥密码只由所有者设置，解锁 30 分钟后失效。外部模型以及项目负责人不会因打开页面被唤醒。会议与指令需要预览和确认。</p>`);
 if(local&&['#board','#agents','#api','#pools','#nodes'].includes(location.hash))location.replace('/details'+location.hash);
 window.addEventListener('hashchange',()=>{if($('#modal').open)closeModal();render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 refresh();
-setInterval(()=>{if(!document.hidden&&!guest())refresh()},2500);
+setInterval(()=>{if(!document.hidden)refresh()},local?2500:4000);
 
