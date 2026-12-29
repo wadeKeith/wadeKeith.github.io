@@ -72,6 +72,7 @@ function resetAccess(){
   if(!local){d=null;$('#team').replaceChildren();$('#resources').replaceChildren();$('#meetingPick').replaceChildren();$('#notice').hidden=true;$('.meetingForm').hidden=true;$('#tools').replaceChildren()}
   else if(d)d.posts=[];
   $('#rounds').replaceChildren();
+  $('#latestRound').replaceChildren();$('#latestRound')._html='';$('#latestRound').hidden=true;
   $('#lock').textContent='解锁指挥';
 }
 async function refresh(){
@@ -308,6 +309,25 @@ function postView(p,share){
     ${p.status==='unconfirmed'?hint('请在原会话核对投递情况，系统不会自动重发。'):''}
     ${share&&p.reply?`<label class="pick"><input type="checkbox" data-cite="${esc(p.id)}" ${cited.has(p.id)?'checked':''}>选入交叉讨论</label>`:''}</article>`;
 }
+function reportFields(text){
+  const parts=text.split(/(?:^|\s+)(?:「|【)?(OKR|目前进展|遇到的问题|下一步计划)(?:」|】)?\s*[：:]?\s*/);
+  if(parts.length!==9||parts[0].trim())return '<div class="answer">'+esc(text)+'</div>';
+  return '<dl class="reportBody">'+[1,3,5,7].map(i=>`<dt>${esc(parts[i])}</dt><dd>${esc(parts[i+1])}</dd>`).join('')+'</dl>';
+}
+function reportRound(rows){
+  const count=rows.filter(p=>p.status==='answered').length;
+  return `<div class="row wrap"><h2>${esc(rows[0].topic)}</h2><strong class="mint">${count} / ${rows.length} 已回复</strong></div>
+    ${meter(100*count/rows.length,'mint')}
+    <div class="reportGrid">${rows.map(p=>{
+      const a=participant(p.owner);
+      const state=delivery[p.status]||'待确认';
+      return `<article class="block report" style="--hue:${paint[idHue(p.owner)]}">
+        <div class="row"><h3>${esc(a?.plan.title||'项目负责人')}</h3><small>${state}</small></div>
+        ${p.reply?reportFields(p.reply):hint(p.status==='queued'?'等待原会话处理队列':p.status==='unconfirmed'?'请在原会话核对投递情况':'等待负责人提交本轮汇报')}
+        ${p.reply?`<label class="pick"><input type="checkbox" data-cite="${esc(p.id)}" ${cited.has(p.id)?'checked':''}>选入交叉讨论</label>`:''}
+      </article>`;
+    }).join('')}</div>`;
+}
 function threadPosts(id){
   const posts=(d.posts||[]).filter(p=>p.owner===id).slice(0,8);
   return posts.map(p=>postView(p,false)).join('')||hint('尚未通过指挥部发送要求。');
@@ -351,11 +371,20 @@ function meeting(){
      <div class="briefs">${d.leads.map(a=>`<label class="brief block" style="--hue:${paint[idHue(a.id)]}">
        <span class="row"><b>${esc(a.plan.title)}</b>${guest()?tag(a.state):`<input type="checkbox" data-who="${esc(a.id)}" ${a.writable?'':'disabled'} ${picked.has(a.id)?'checked':''}>`}</span><span>${esc(a.progress||a.action)}</span></label>`).join('')}</div>`;
   $('.meetingForm').hidden=guest();
-  const posts=d.posts||[];
+  const posts=(d.posts||[]).filter(p=>p.kind!=='direct');
+  const latest=posts[0]?.batch;
+  const current=posts.filter(p=>p.batch===latest);
+  const history=posts.filter(p=>p.batch!==latest);
+  const board=$('#latestRound');
+  board.hidden=false;
+  const html=!session?'<div class="row wrap block loginCall"><span>项目汇报与会议发言仅在解锁后显示</span><button class="primary" data-unlock>解锁查看回复</button></div>':
+      current.length?reportRound(current):'';
+  if(board._html!==html){board.innerHTML=html;board._html=html}
+  board.hidden=!html;
   $('#rounds').innerHTML=guest()?hint('公开页只展示摘要，讨论内容不会发布。'):
       !session?'<button class="outline" data-unlock>解锁查看会议记录与发言</button>':
-      title('会议记录','<small>勾选发言，可转给另一位负责人</small>')+
-      (posts.filter(p=>p.kind!=='direct').map(p=>postView(p,true)).join('')||hint('还没有会议发言。选择负责人，预览并确认发送后，回复会集中出现在这里。'));
+      history.length?title('更早的会议','<small>勾选发言，可转给另一位负责人</small>')+
+      history.map(p=>postView(p,true)).join(''):'';
 }
 function startRound(kind){
   if(!session){unlock();return}

@@ -5,13 +5,26 @@ const secureDesk=(()=>{
   const encode=b=>btoa(String.fromCharCode(...b));
   const pinned='reMHbyreLtH6tycdZ90Uf97+L6Lyggod9RruJCmW4EE=';
   const serverKey=decode(pinned);
-  let route='',pair=null;
+  let route='',pair=null,failedRoute='',lastLookup=0;
+  const valid=r=>r.key===pinned&&/^https:\/\/[a-z0-9-]{4,100}\.trycloudflare\.com$/.test(r.endpoint);
   async function getRoute(){
     if(route)return route;
+    // Pages may still be deploying a new tunnel address. Never send credentials to the registry.
+    if(failedRoute&&Date.now()-lastLookup>45000){
+      lastLookup=Date.now();
+      try{
+        const r=await fetch('https://api.github.com/repos/wadeKeith/wadeKeith.github.io/contents/command/connect.json?ref=main',
+          {redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});
+        if(r.ok){
+          const file=await r.json(),record=JSON.parse(atob(file.content));
+          if(valid(record)&&record.endpoint!==failedRoute)return route=record.endpoint;
+        }
+      }catch{}
+    }
     const r=await fetch('./connect.json?ts='+Date.now(),{redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(7500)});
     if(!r.ok)throw Error('指挥部地址暂不可用');
     const record=await r.json();
-    if(record.key!==pinned||!/^https:\/\/[a-z0-9-]{4,100}\.trycloudflare\.com$/.test(record.endpoint))throw Error('指挥部身份校验失败');
+    if(!valid(record))throw Error('指挥部身份校验失败');
     route=record.endpoint;
     return route;
   }
@@ -34,8 +47,10 @@ const secureDesk=(()=>{
       if(!clear)throw Error('返回数据无法验证');
       const reply=JSON.parse(new TextDecoder().decode(clear));
       if(reply.nonce!==encode(nonce))throw Error('响应与当前请求不匹配');
+      failedRoute='';
       return reply;
     }catch{
+      failedRoute=route||failedRoute||'unknown';
       route='';
       throw Error(op==='dispatch'?'投递回执暂不可读，请先查看记录，不要重复发送。':'暂时无法验证实时连接，正在重新连接。');
     }
