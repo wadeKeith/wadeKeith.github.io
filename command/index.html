@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:8765; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>智能体指挥部</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./desk.css">
+<script defer src="./crew.js"></script>
+<script defer src="./desk.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+<a href="#home" class="brand"><img src="./mark.svg" alt="">智能体指挥部</a>
+<nav><a href="#home">工作台</a><a href="#meeting">会议室 <span id="peopleN"></span></a></nav>
+<span id="connection">连接中</span>
+<button id="lock" class="outline">解锁指挥</button>
+</div></header>
+<div class="shell"><div id="notice" hidden></div></div>
+<main class="shell" id="desk">
+<aside id="resources"><h1>资源</h1><p>正在读取算力和额度…</p></aside>
+<section id="workspace">
+<div class="deskTop"><h1 id="viewTitle">项目负责人</h1><div id="tools"></div></div>
+<div id="team"></div>
+<section id="meeting" hidden>
+ <div id="meetingPick"></div>
+ <div class="meetingForm block">
+  <label>会议议题<input id="topic" maxlength="100" value="项目进展、阻塞与资源协调"></label>
+  <label>给参会负责人的要求<textarea id="agenda" rows="3" maxlength="2400">请结合本轮 OKR，汇报已完成的验证、尚未解决的问题，并列出需要其他项目支持的事项。</textarea></label>
+  <div class="row wrap"><button data-round="report" class="primary">预览并点名汇报</button><button class="outline" data-round="discussion">预览交叉讨论</button></div>
+  <p>已有进展免费查看。每次点名只发送一轮。交叉讨论仅分享你选中的发言，确认后才会发送。</p>
+ </div>
+ <div id="rounds"></div>
+</section>
+</section>
+</main>
+<footer class="shell"><span id="foot">只读刷新不调用模型</span><button id="guide">数据来源与权限</button></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="barTop"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
